@@ -1,0 +1,1687 @@
+:root {
+
+  --bg: #ffe4ef;
+  --panel: #fff8fb;
+  --pink: #f8a6c6;
+
+  --ink: #65304c;
+  --muted: #89536e;
+
+  --accent: #bf417b;
+
+  --red: #d72545;
+  --green: #258251;
+
+  --yellow: #ffcf43;
+
+}
+
+/* ===================================
+   全体
+=================================== */
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+[hidden] {
+
+  display: none !important;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 16px;
+
+  background:
+    linear-gradient(
+      150deg,
+      #fff0f6,
+      #ffe0ed
+    );
+
+  color: var(--ink);
+
+  font-family:
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Sans",
+    system-ui,
+    sans-serif;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  -webkit-tap-highlight-color:
+    transparent;
+
+}
+
+.app {
+
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  text-align: center;
+
+}
+
+h1 {
+
+  margin: 0 0 12px;
+
+  font-size:
+    clamp(25px, 4vw, 43px);
+
+  letter-spacing: 0.08em;
+
+}
+
+h2 {
+
+  margin: 8px 0;
+
+  font-size:
+    clamp(24px, 3.2vw, 36px);
+
+}
+
+rt {
+
+  font-size: 0.45em;
+
+}
+
+p {
+
+  margin: 8px 0;
+
+}
+
+.card {
+
+  padding: 20px;
+
+  background: var(--panel);
+
+  border: 3px solid var(--pink);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 7px 0 rgba(213, 100, 147, 0.13);
+
+}
+
+/* ===================================
+   タイトル画面
+=================================== */
+
+.intro {
+
+  max-width: 700px;
+
+  margin: 24px auto;
+
+  padding: 32px;
+
+}
+
+.titleFaces {
+
+  font-size:
+    clamp(52px, 9vw, 95px);
+
+  margin: 10px 0 20px;
+
+  line-height: 1.3;
+
+}
+
+.subtle {
+
+  color: var(--muted);
+
+}
+
+/* ===================================
+   ボタン共通
+=================================== */
+
+button {
+
+  min-height: 56px;
+
+  padding: 12px 26px;
+
+  border: 0;
+
+  border-radius: 20px;
+
+  background: var(--pink);
+
+  color: var(--ink);
+
+  font-family: inherit;
+
+  font-size: 22px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+
+}
+
+button:active {
+
+  transform: translateY(4px);
+
+  box-shadow: none;
+
+}
+
+button:focus-visible {
+
+  outline: 4px solid var(--accent);
+
+  outline-offset: 4px;
+
+}
+
+.startButton {
+
+  width: min(100%, 410px);
+
+  min-height: 76px;
+
+  margin-top: 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ff91bd,
+      #f25999
+    );
+
+  color: white;
+
+  font-size:
+    clamp(25px, 3.6vw, 35px);
+
+  border: 3px solid white;
+
+  box-shadow:
+    0 6px 0 #c63d78;
+
+}
+
+/* ===================================
+   ゲーム画面の左右配置
+=================================== */
+
+.game {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 18px;
+
+  align-items: stretch;
+
+}
+
+.controls {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-start;
+
+  min-width: 0;
+
+  padding: 18px;
+
+}
+
+/* ===================================
+   問題番号・正解数
+=================================== */
+
+.topInfo {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+}
+
+.round {
+
+  font-size:
+    clamp(16px, 2vw, 24px);
+
+  color: var(--muted);
+
+  font-weight: 800;
+
+}
+
+.scoreBadge {
+
+  padding: 6px 14px;
+
+  border: 2px solid #f5c54c;
+
+  border-radius: 30px;
+
+  background: #fff2bd;
+
+  color: #8f5b13;
+
+  font-size:
+    clamp(16px, 2vw, 23px);
+
+  font-weight: 900;
+
+}
+
+/* ===================================
+   お題とお手本イラスト
+=================================== */
+
+.taskArea {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(110px, 43%);
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 10px;
+
+  padding: 8px;
+
+  border-radius: 24px;
+
+  background: #fff0f6;
+
+}
+
+#prompt {
+
+  font-size:
+    clamp(24px, 3vw, 39px);
+
+  font-weight: 900;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+
+}
+
+.illustration {
+
+  width: 100%;
+
+  max-width: 205px;
+
+  margin: auto;
+
+  aspect-ratio: 1 / 1;
+
+  display: grid;
+
+  place-items: center;
+
+}
+
+.illustration svg {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: visible;
+
+}
+
+/* ===================================
+   クリア条件
+
+   横一列表示
+   自動文字サイズ調整対応
+=================================== */
+
+.hintArea {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 60px;
+
+  margin: 7px 0;
+
+  overflow: hidden;
+
+}
+
+.hint {
+
+  display: block;
+
+  flex: 0 0 auto;
+
+  width: max-content;
+
+  max-width: none;
+
+  margin: 0;
+
+  padding: 5px 0;
+
+  white-space: nowrap;
+
+  overflow-wrap: normal;
+
+  word-break: keep-all;
+
+  text-align: center;
+
+  font-size:
+    clamp(18px, 2.1vw, 25px);
+
+  font-weight: 800;
+
+  line-height: 1.6;
+
+  color: #713a56;
+
+  transform-origin: center center;
+
+}
+
+.hint ruby {
+
+  white-space: nowrap;
+
+}
+
+.hint rt {
+
+  font-size: 0.45em;
+
+}
+
+/* ===================================
+   数字カウントダウン
+=================================== */
+
+.word {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+
+  min-height: 100px;
+
+  padding: 5px 0;
+
+  border: 3px solid var(--accent);
+
+  border-radius: 24px;
+
+  background: white;
+
+  color: var(--accent);
+
+  font-size:
+    clamp(35px, 5vw, 55px);
+
+  font-weight: 900;
+
+  line-height: 1.1;
+
+  font-variant-numeric:
+    tabular-nums;
+
+}
+
+/* 通常のカウントダウン数字 */
+
+.word.countdown {
+
+  font-size:
+    clamp(65px, 8.5vw, 99px);
+
+  font-weight: 900;
+
+  color: #d44788;
+
+  background: #ffffff;
+
+  border-color: #f38ab8;
+
+  text-shadow:
+    0 3px 0 #ffe0ee;
+
+}
+
+/* 普通の顔の測定時 */
+
+.word.preparing {
+
+  color: #9a68d8;
+
+  border-color: #c59be9;
+
+  background: #fbf4ff;
+
+  text-shadow:
+    0 3px 0 #ead8ff;
+
+}
+
+/* 残り3秒・2秒・1秒 */
+
+.word.countdown.red {
+
+  color: #e71d43;
+
+  border-color: #ed3551;
+
+  background: #ffe5e9;
+
+  text-shadow:
+    0 3px 0 #ffbdc8;
+
+  box-shadow:
+    0 0 15px rgba(255, 54, 93, 0.15);
+
+}
+
+/* 残り3秒から数字を弾ませる */
+
+.word.countPulse {
+
+  animation:
+    countPulse 0.38s ease-out;
+
+}
+
+@keyframes countPulse {
+
+  0% {
+
+    transform: scale(0.90);
+
+  }
+
+  45% {
+
+    transform: scale(1.045);
+
+  }
+
+  100% {
+
+    transform: scale(1);
+
+  }
+
+}
+
+/* 正解表示 */
+
+.word.correct {
+
+  border-color: #3ac879;
+
+  background: #dcffea;
+
+  color: var(--green);
+
+  font-size:
+    clamp(48px, 6vw, 75px);
+
+  text-shadow:
+    0 3px 0 #aff4ca;
+
+  animation:
+    pop 0.4s ease-out;
+
+}
+
+/* ===================================
+   制限時間ゲージ
+=================================== */
+
+.timeTrack {
+
+  width: 100%;
+
+  height: 14px;
+
+  margin-top: 10px;
+
+  border-radius: 20px;
+
+  background: #eedbe4;
+
+  overflow: hidden;
+
+}
+
+.timeBar {
+
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff9cc8,
+      #f477ac
+    );
+
+  transform-origin: left center;
+
+}
+
+.timeBar.danger {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff758b,
+      #f13c4f
+    );
+
+}
+
+/* ===================================
+   動作の達成度ゲージ
+=================================== */
+
+.progressArea {
+
+  margin-top: 12px;
+
+}
+
+progress {
+
+  display: block;
+
+  width: 100%;
+
+  height: 20px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  background: #e8e5e7;
+
+  accent-color: #36bd77;
+
+}
+
+progress::-webkit-progress-bar {
+
+  background: #e8e5e7;
+
+  border-radius: 20px;
+
+}
+
+progress::-webkit-progress-value {
+
+  background:
+    linear-gradient(
+      90deg,
+      #70dfa0,
+      #2ebd72
+    );
+
+  border-radius: 20px;
+
+}
+
+progress::-moz-progress-bar {
+
+  background: #36bd77;
+
+  border-radius: 20px;
+
+}
+
+/* ===================================
+   判定メッセージ
+=================================== */
+
+.status {
+
+  min-height: 2.8em;
+
+  display: grid;
+
+  place-items: center;
+
+  margin: 7px 0;
+
+  color: #8e4265;
+
+  font-size:
+    clamp(17px, 2vw, 23px);
+
+  font-weight: 800;
+
+}
+
+/* ===================================
+   ゲーム終了ボタン
+=================================== */
+
+.finishButton {
+
+  width: 100%;
+
+  min-height: 62px;
+
+  margin-top: auto;
+
+  padding: 10px 12px;
+
+  border: 3px solid #da7195;
+
+  border-radius: 20px;
+
+  background: #ffcee0;
+
+  color: #8a3155;
+
+  font-size:
+    clamp(21px, 2.5vw, 29px);
+
+  font-weight: 900;
+
+  box-shadow:
+    0 4px 0 #e38aad;
+
+}
+
+/* ===================================
+   カメラ画面
+=================================== */
+
+.preview {
+
+  position: relative;
+
+  min-width: 0;
+
+  min-height: 350px;
+
+  overflow: hidden;
+
+  border: 4px solid var(--pink);
+
+  border-radius: 28px;
+
+  background: #422d39;
+
+  box-shadow:
+    0 7px 0 rgba(213, 100, 147, 0.13);
+
+}
+
+video {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: scaleX(-1);
+
+}
+
+.cameraLabel {
+
+  position: absolute;
+
+  top: 14px;
+
+  left: 14px;
+
+  padding: 7px 16px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.88);
+
+  color: var(--ink);
+
+  font-size: 17px;
+
+}
+
+.cameraOK {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  background:
+    rgba(80, 255, 143, 0.16);
+
+  color: #32d478;
+
+  font-size:
+    clamp(80px, 13vw, 160px);
+
+  font-weight: 1000;
+
+  -webkit-text-stroke:
+    5px white;
+
+  text-shadow:
+    0 8px 12px rgba(0, 0, 0, 0.18);
+
+  animation:
+    pop 0.4s ease-out;
+
+}
+
+/* ===================================
+   お手本イラストのアニメーション
+=================================== */
+
+/* えがお */
+
+.smileMotion {
+
+  transform-box: fill-box;
+
+  transform-origin: center top;
+
+  animation:
+    smileMotion 1.8s infinite;
+
+}
+
+@keyframes smileMotion {
+
+  0%, 100% {
+
+    transform: scale(0.83, 0.4);
+
+  }
+
+  35%, 80% {
+
+    transform: scale(1, 1);
+
+  }
+
+}
+
+/* かなしい */
+
+.sadEyes {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    sadEyes 2s infinite;
+
+}
+
+@keyframes sadEyes {
+
+  0%, 100% {
+
+    transform: scaleY(1);
+
+  }
+
+  35%, 80% {
+
+    transform: scaleY(0.35);
+
+  }
+
+}
+
+/* びっくり */
+
+.bigEyes {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    bigEyes 1.8s infinite;
+
+}
+
+@keyframes bigEyes {
+
+  0%, 100% {
+
+    transform: scaleY(0.67);
+
+  }
+
+  35%, 80% {
+
+    transform: scaleY(1.15);
+
+  }
+
+}
+
+/* 口を大きく開ける */
+
+.openMouth {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    openMouth 2s infinite;
+
+}
+
+@keyframes openMouth {
+
+  0%, 100% {
+
+    transform: scaleY(0.12);
+
+  }
+
+  35%, 80% {
+
+    transform: scaleY(1);
+
+  }
+
+}
+
+/* ウインク */
+
+.winkOpen {
+
+  animation:
+    winkOpen 1.8s infinite;
+
+}
+
+.winkClosed {
+
+  animation:
+    winkClosed 1.8s infinite;
+
+}
+
+@keyframes winkOpen {
+
+  0%, 22%, 90%, 100% {
+
+    opacity: 1;
+
+  }
+
+  30%, 82% {
+
+    opacity: 0;
+
+  }
+
+}
+
+@keyframes winkClosed {
+
+  0%, 22%, 90%, 100% {
+
+    opacity: 0;
+
+  }
+
+  30%, 82% {
+
+    opacity: 1;
+
+  }
+
+}
+
+/* まばたき */
+
+.blinkEyes {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    blinkEyes 1.8s infinite;
+
+}
+
+@keyframes blinkEyes {
+
+  0%, 17%, 30%, 42%, 55%, 100% {
+
+    transform: scaleY(1);
+
+  }
+
+  23%, 48% {
+
+    transform: scaleY(0.08);
+
+  }
+
+}
+
+/* ペロペロ */
+
+.tongueMotion {
+
+  transform-box: fill-box;
+
+  transform-origin: center top;
+
+  animation:
+    tongueMotion 1.5s ease-in-out infinite;
+
+}
+
+@keyframes tongueMotion {
+
+  0%, 100% {
+
+    transform: translateX(-11px);
+
+  }
+
+  50% {
+
+    transform: translateX(11px);
+
+  }
+
+}
+
+/* うなずく */
+
+.nodHead {
+
+  transform-box: fill-box;
+
+  transform-origin: center bottom;
+
+  animation:
+    nodHead 1.6s ease-in-out infinite;
+
+}
+
+.nodFeatures {
+
+  animation:
+    nodFeatures 1.6s ease-in-out infinite;
+
+}
+
+@keyframes nodHead {
+
+  0%, 40%, 80%, 100% {
+
+    transform:
+      translateY(-3px)
+      scaleY(1);
+
+  }
+
+  20%, 60% {
+
+    transform:
+      translateY(8px)
+      scaleY(0.88);
+
+  }
+
+}
+
+@keyframes nodFeatures {
+
+  0%, 40%, 80%, 100% {
+
+    transform: translateY(0);
+
+  }
+
+  20%, 60% {
+
+    transform: translateY(11px);
+
+  }
+
+}
+
+/* イヤイヤ */
+
+.shakeFeatures {
+
+  animation:
+    shakeFeatures 1.6s ease-in-out infinite;
+
+}
+
+@keyframes shakeFeatures {
+
+  0%, 50%, 100% {
+
+    transform: translateX(0);
+
+  }
+
+  25% {
+
+    transform: translateX(-16px);
+
+  }
+
+  75% {
+
+    transform: translateX(16px);
+
+  }
+
+}
+
+.shakeHead {
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+
+  animation:
+    shakeHead 1.6s ease-in-out infinite;
+
+}
+
+@keyframes shakeHead {
+
+  0%, 50%, 100% {
+
+    transform: rotate(0deg);
+
+  }
+
+  25% {
+
+    transform: rotate(-5deg);
+
+  }
+
+  75% {
+
+    transform: rotate(5deg);
+
+  }
+
+}
+
+/* ===================================
+   終了画面
+=================================== */
+
+.resultCard {
+
+  margin-top: 22px;
+
+  border: 5px solid #ffbf46;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fffdf2,
+      #fff2f8
+    );
+
+  animation:
+    pop 0.5s ease-out;
+
+}
+
+.trophy {
+
+  font-size:
+    clamp(90px, 14vw, 145px);
+
+  line-height: 1.2;
+
+  animation:
+    trophyBounce 1.1s ease-in-out infinite;
+
+}
+
+.resultStars {
+
+  margin: 10px 0;
+
+  color: #ffb600;
+
+  font-size:
+    clamp(30px, 5vw, 55px);
+
+}
+
+.finalScore {
+
+  margin: 12px 0;
+
+  color: #e43d86;
+
+  font-size:
+    clamp(34px, 6vw, 65px);
+
+  font-weight: 900;
+
+}
+
+.congratulations {
+
+  margin: 10px 0;
+
+  color: #ae4a87;
+
+  font-size:
+    clamp(32px, 5vw, 55px);
+
+  font-weight: 900;
+
+}
+
+.errorFace {
+
+  font-size: 80px;
+
+}
+
+@keyframes trophyBounce {
+
+  0%, 100% {
+
+    transform:
+      translateY(0)
+      rotate(-4deg);
+
+  }
+
+  50% {
+
+    transform:
+      translateY(-12px)
+      rotate(4deg);
+
+  }
+
+}
+
+@keyframes pop {
+
+  0% {
+
+    transform: scale(0.7);
+
+    opacity: 0;
+
+  }
+
+  70% {
+
+    transform: scale(1.06);
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform: scale(1);
+
+    opacity: 1;
+
+  }
+
+}
+
+/* ===================================
+   紙吹雪
+=================================== */
+
+#confetti {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  z-index: 9999;
+
+  pointer-events: none;
+
+}
+
+/* ===================================
+   iPad横画面
+   高さが小さい画面
+=================================== */
+
+@media
+  (orientation: landscape)
+  and (max-height: 820px) {
+
+  body {
+
+    padding: 10px;
+
+  }
+
+  h1 {
+
+    margin-bottom: 8px;
+
+    font-size: 30px;
+
+  }
+
+  .controls {
+
+    padding: 13px;
+
+  }
+
+  .taskArea {
+
+    margin-top: 6px;
+
+    padding: 4px;
+
+  }
+
+  .illustration {
+
+    max-width: 155px;
+
+  }
+
+  .hintArea {
+
+    min-height: 48px;
+
+    margin: 4px 0;
+
+  }
+
+  .hint {
+
+    font-size: 21px;
+
+  }
+
+  .word {
+
+    min-height: 80px;
+
+    font-size: 36px;
+
+  }
+
+  .word.countdown {
+
+    font-size: 68px;
+
+  }
+
+  .word.correct {
+
+    font-size: 55px;
+
+  }
+
+  .status {
+
+    margin: 5px 0;
+
+    min-height: 2.5em;
+
+    font-size: 18px;
+
+  }
+
+  .finishButton {
+
+    min-height: 54px;
+
+    font-size: 23px;
+
+  }
+
+  .progressArea {
+
+    margin-top: 8px;
+
+  }
+
+  .timeTrack {
+
+    margin-top: 8px;
+
+  }
+
+}
+
+/* ===================================
+   高さがさらに小さい横画面
+=================================== */
+
+@media
+  (orientation: landscape)
+  and (max-height: 650px) {
+
+  body {
+
+    padding: 6px;
+
+  }
+
+  h1 {
+
+    margin-bottom: 5px;
+
+    font-size: 25px;
+
+  }
+
+  .controls {
+
+    padding: 10px;
+
+  }
+
+  .illustration {
+
+    max-width: 130px;
+
+  }
+
+  .hintArea {
+
+    min-height: 40px;
+
+    margin: 3px 0;
+
+  }
+
+  .hint {
+
+    font-size: 19px;
+
+  }
+
+  .word {
+
+    min-height: 70px;
+
+  }
+
+  .word.countdown {
+
+    font-size: 58px;
+
+  }
+
+  .status {
+
+    min-height: 2em;
+
+    font-size: 17px;
+
+  }
+
+  .finishButton {
+
+    min-height: 48px;
+
+    font-size: 20px;
+
+  }
+
+}
+
+/* ===================================
+   iPad縦画面・スマートフォン
+=================================== */
+
+@media
+  (orientation: portrait),
+  (max-width: 650px) {
+
+  body {
+
+    padding: 10px;
+
+  }
+
+  .game {
+
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+  }
+
+  .preview {
+
+    grid-row: 1;
+
+    min-height: 0;
+
+    height:
+      clamp(180px, 32dvh, 380px);
+
+  }
+
+  .controls {
+
+    padding: 14px;
+
+  }
+
+  .illustration {
+
+    max-width: 155px;
+
+  }
+
+  .taskArea {
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(100px, 38%);
+
+  }
+
+  .hintArea {
+
+    min-height: 50px;
+
+    margin: 5px 0;
+
+  }
+
+  .hint {
+
+    font-size: 22px;
+
+  }
+
+  .word {
+
+    min-height: 85px;
+
+  }
+
+  .word.countdown {
+
+    font-size: 72px;
+
+  }
+
+  .word.correct {
+
+    font-size: 57px;
+
+  }
+
+  .intro {
+
+    padding: 20px;
+
+  }
+
+  .finishButton {
+
+    min-height: 56px;
+
+  }
+
+}
+
+/* ===================================
+   小さいスマートフォン
+=================================== */
+
+@media (max-width: 420px) {
+
+  .controls {
+
+    padding: 10px;
+
+  }
+
+  .taskArea {
+
+    padding: 4px;
+
+  }
+
+  .illustration {
+
+    max-width: 125px;
+
+  }
+
+  .hintArea {
+
+    min-height: 45px;
+
+  }
+
+  .hint {
+
+    font-size: 18px;
+
+  }
+
+  .word.countdown {
+
+    font-size: 62px;
+
+  }
+
+  .status {
+
+    font-size: 16px;
+
+  }
+
+  .cameraLabel {
+
+    font-size: 14px;
+
+  }
+
+}

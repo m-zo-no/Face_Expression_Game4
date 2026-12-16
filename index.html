@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>表情ゲーム</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js">
+  </script>
+
+  <script defer src="app.js"></script>
+
+</head>
+
+<body>
+
+  <main class="app">
+
+    <h1>
+      <ruby>表情<rt>ひょうじょう</rt></ruby>ゲーム
+    </h1>
+
+    <!-- ===================================
+         タイトル画面
+    ==================================== -->
+
+    <section id="title" class="card intro">
+
+      <div class="titleFaces" aria-hidden="true">
+        😊 😉 😮
+      </div>
+
+      <h2>おかおを まねしてみよう！</h2>
+
+      <p>
+        おてほんの かおを まねしてね
+      </p>
+
+      <p class="subtle">
+        ひとつの おだいは 10びょう！
+      </p>
+
+      <p class="subtle">
+        なんもん できるかな？
+      </p>
+
+      <button
+        id="start"
+        type="button"
+        class="startButton">
+
+        ゲームスタート
+
+      </button>
+
+    </section>
+
+    <!-- ===================================
+         ゲーム画面
+    ==================================== -->
+
+    <section id="game" class="game" hidden>
+
+      <!-- 左側 -->
+
+      <div class="card controls">
+
+        <!-- 問題番号・正解数 -->
+
+        <div class="topInfo">
+
+          <div id="round" class="round">
+            じゅんび
+          </div>
+
+          <div class="scoreBadge">
+
+            ⭐ <span id="liveScore">0</span> もん
+
+          </div>
+
+        </div>
+
+        <!-- お題・お手本イラスト -->
+
+        <div class="taskArea">
+
+          <h2 id="prompt"></h2>
+
+          <div
+            id="illustration"
+            class="illustration"
+            aria-hidden="true">
+          </div>
+
+        </div>
+
+        <!-- クリア条件・横一列表示 -->
+
+        <div class="hintArea">
+
+          <p id="hint" class="hint"></p>
+
+        </div>
+
+        <!-- 数字カウントダウン -->
+
+        <div
+          id="word"
+          class="word"
+          role="timer">
+
+          –
+
+        </div>
+
+        <!-- 制限時間ゲージ -->
+
+        <div class="timeTrack">
+
+          <div
+            id="timeBar"
+            class="timeBar">
+          </div>
+
+        </div>
+
+        <!-- 動作の達成度 -->
+
+        <div class="progressArea">
+
+          <progress
+            id="meter"
+            max="1"
+            value="0"
+            aria-label="できた割合">
+          </progress>
+
+        </div>
+
+        <!-- 判定状況 -->
+
+        <p
+          id="status"
+          class="status"
+          role="status">
+        </p>
+
+        <!-- ゲーム終了 -->
+
+        <button
+          id="finish"
+          class="finishButton"
+          type="button">
+
+          ゲーム<ruby>終<rt>お</rt></ruby>わり
+
+        </button>
+
+      </div>
+
+      <!-- 右側・カメラ映像 -->
+
+      <div class="preview">
+
+        <video
+          id="video"
+          autoplay
+          muted
+          playsinline
+          aria-label="カメラ映像">
+        </video>
+
+        <div class="cameraLabel">
+
+          じぶんの おかお
+
+        </div>
+
+        <div
+          id="cameraOK"
+          class="cameraOK"
+          hidden>
+
+          OK！
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================
+         ゲーム終了画面
+    ==================================== -->
+
+    <section
+      id="done"
+      class="card intro resultCard"
+      hidden>
+
+      <div class="trophy" aria-hidden="true">
+
+        🏆
+
+      </div>
+
+      <div class="resultStars" aria-hidden="true">
+
+        ⭐ ⭐ ⭐
+
+      </div>
+
+      <h2 id="score" class="finalScore">
+
+        0もんできたね！
+
+      </h2>
+
+      <p class="congratulations">
+
+        おめでとう！
+
+      </p>
+
+      <button
+        id="again"
+        class="startButton"
+        type="button">
+
+        ゲームスタート
+
+      </button>
+
+    </section>
+
+    <!-- ===================================
+         エラー画面
+    ==================================== -->
+
+    <section
+      id="error"
+      class="card intro"
+      hidden>
+
+      <div class="errorFace">😢</div>
+
+      <h2>
+
+        ゲームを はじめられませんでした
+
+      </h2>
+
+      <p id="errorText" role="alert"></p>
+
+      <button id="retry" type="button">
+
+        もういちど ためす
+
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- 紙吹雪 -->
+
+  <canvas
+    id="confetti"
+    aria-hidden="true">
+  </canvas>
+
+  <!-- ペロペロ判定用 -->
+
+  <canvas
+    id="mouthCanvas"
+    width="80"
+    height="48"
+    hidden>
+  </canvas>
+
+</body>
+
+</html>
